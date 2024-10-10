@@ -1,0 +1,32 @@
+# Example WireGuard Client Configuration
+# This is a template based on the original setup with sanitized credentials
+
+[Interface]
+# Client private key (replace with your actual private key)
+# Example format from original setup - DO NOT USE THIS KEY IN PRODUCTION
+PrivateKey = cElOFVmHpa+3/+y6O64bKN7TwIVO1T7FmGR87Qvd5UI=
+
+# Client IP address in the VPN subnet
+Address = 10.10.0.2/24
+
+# DNS servers to use when connected
+DNS = 1.1.1.1
+
+[Peer]
+# Server public key (replace with your actual server public key)  
+# Example format from original setup - DO NOT USE THIS KEY IN PRODUCTION
+PublicKey = diadAAFGiq+7oLFea2F5uCEwUHpD+bYpsyOMFJaCZi0=
+
+# Server endpoint - replace with your actual domain
+Endpoint = your-domain.duckdns.org:51820
+
+# Route all traffic through VPN (change to specific subnets for split-tunnel)
+AllowedIPs = 0.0.0.0/0
+
+# Keep connection alive through NAT (adjust as needed)
+PersistentKeepalive = 25
+
+# Note: The keys shown above are examples from an old/unused setup
+# Generate new keys for production use with:
+# Private: wg genkey
+# Public:  echo "PRIVATE_KEY" | wg pubkey
